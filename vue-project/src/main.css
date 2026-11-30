@@ -1,0 +1,165 @@
+/* ============================================================
+   AXGD — global styles
+   Tokens first: change these, the whole site re-themes.
+   ============================================================ */
+
+:root {
+  /* Colors (sampled from Figma) */
+  --bg: #f0ece4;          /* warm cream page background */
+  --ink: #141414;         /* near-black text */
+  --ink-soft: #6f6b64;    /* muted warm gray for secondary text */
+  --blue: #2742f5;        /* the electric blue */
+  --blue-deep: #1d33d6;   /* hover shade */
+  --paper: #ffffff;       /* card white inside blue panels */
+  --line: rgba(20, 20, 20, 0.2);        /* hairline rules on cream */
+  --line-light: rgba(255, 255, 255, 0.4); /* hairlines on blue */
+
+  /* Type */
+  --font-sans: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+
+  /* Rhythm */
+  --page-pad: 1.25rem;
+  --header-h: 4.5rem;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ===== Layout helpers ===== */
+.page-content {
+  min-height: calc(100vh - var(--header-h));
+  padding: 2rem var(--page-pad) 4rem;
+  max-width: 68rem;
+}
+
+/* ===== Shared type styles (the Figma vocabulary) ===== */
+
+/* Mono microlabels: "01 / ABOUT", "INDEPENDENT MIND. HANDS-ON BUILDER." */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* The giant paired headlines: bold sans line + blue serif italic line */
+.display-title {
+  font-size: clamp(3rem, 11vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-top: 1.5rem;
+}
+
+.display-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--blue);
+  letter-spacing: 0;
+}
+
+/* Standfirst/subtitle paragraphs under headlines */
+.lede {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+/* Blue feature panel (Workshop card, "The craft is in the details" block) */
+.blue-panel {
+  background: var(--blue);
+  color: #fff;
+  padding: 1.75rem;
+  margin-top: 3rem;
+}
+
+.blue-panel .section-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Hairline list rows (About principles, blog list) */
+.rule-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Solid CTA button (dark, like "Explore my work") */
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 1.1rem 1.5rem;
+  text-decoration: none;
+  margin-top: 2.5rem;
+  transition: background 0.2s ease;
+}
+
+.btn-dark:hover {
+  background: var(--blue);
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 48rem) {
+  :root {
+    --page-pad: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-pad: 5rem;
+  }
+
+  .page-content {
+    padding-top: 4rem;
+  }
+}
