@@ -4,20 +4,19 @@
    ============================================================ */
 
 :root {
-  /* Colors (sampled from Figma) */
-  --bg: #f0ece4;          /* warm cream page background */
-  --ink: #141414;         /* near-black text */
-  --ink-soft: #6f6b64;    /* muted warm gray for secondary text */
-  --blue: #2742f5;        /* the electric blue */
-  --blue-deep: #1d33d6;   /* hover shade */
-  --paper: #ffffff;       /* card white inside blue panels */
-  --line: rgba(20, 20, 20, 0.2);        /* hairline rules on cream */
-  --line-light: rgba(255, 255, 255, 0.4); /* hairlines on blue */
+  --bg: #f0ece4;
+  --ink: #141414;
+  --ink-soft: #6f6b64;    
+  --blue: #2742f5;
+  --blue-deep: #1d33d6;
+  --paper: #ffffff;       
+  --line: rgba(20, 20, 20, 0.2);
+  --line-light: rgba(255, 255, 255, 0.4); 
 
   /* Type */
-  --font-sans: 'Archivo', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* Rhythm */
   --page-pad: 1.25rem;
@@ -73,27 +72,26 @@ button {
 .section-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink);
 }
 
-/* The giant paired headlines: bold sans line + blue serif italic line */
+/* The giant paired headlines*/
 .display-title {
-  font-size: clamp(3rem, 11vw, 7.5rem);
+  font-size: clamp(4.2rem, 11vw, 7.5rem);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.03em;
-  margin-top: 1.5rem;
+  letter-spacing: -0.035em;   
 }
 
+/* Instrument Serif italic: it's a 400-only face — never bold it */
 .display-title em {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--blue);
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
 }
 
 /* Standfirst/subtitle paragraphs under headlines */
