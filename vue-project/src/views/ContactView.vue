@@ -16,7 +16,7 @@ const mailtoHref = computed(() => {
 
 <template>
   <section class="page-content contact">
-    <p class="section-label">04 / Contact</p>
+    <p class="section-label">05 / Contact</p>
     <h1 class="display-title">
       A good thing<br />
       <em>starts here.</em>
