@@ -7,6 +7,7 @@ const router = createRouter({
     {path: '/about', name: 'about', component: () => import('@/views/AboutView.vue')},
     {path: '/portfolio', name: 'portfolio', component: () => import('@/views/PortfolioView.vue')},
     {path: '/blog', name: 'blog', component: () => import('@/views/BlogView.vue')},
+    {path: '/blog/:slug', name: 'blog-post', component: () => import('@/views/BlogPostView.vue'), props: true,},
     {path: '/contact', name: 'contact', component: () => import('@/views/ContactView.vue')}
   ],
   scrollBehavior() {
