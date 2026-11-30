@@ -38,7 +38,7 @@ const principles = [
     <!-- Principles list -->
     <p class="section-label principles-kicker">DIFFERENT TOOLS. SAME INSTINCT.</p>
     <ul class="principles">
-      <li v-for="p in principles" :key="p.n" class="rule-row principle">
+      <li v-for="p in principles" :key="p.n" class="principle">
         <span class="p-num">{{ p.n }}</span>
         <div class="p-body">
           <h3 class="p-title">{{ p.title }}</h3>
@@ -105,37 +105,43 @@ const principles = [
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Principles */
-.principles-kicker {
-  margin-top: 4.5rem;
-  color: var(--ink-soft);
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
+/* Principles*/
 .principles {
   list-style: none;
 }
 
 .principle {
-  align-items: flex-start;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: 3rem 1fr;   /* fixed number gutter, text starts identically every row */
+  align-items: start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.principle:first-child {
+  border-top: none;
 }
 
 .p-num {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--blue);
+  padding-top: 0.35rem;   /* optically aligns the mono digits with the DM Sans title's cap height */
+}
+
+.p-body {
+  grid-column: 2;
 }
 
 .p-title {
   font-size: 1.4rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .p-detail {
   color: var(--ink-soft);
-  margin-top: 0.3rem;
+  margin-top: 0.35rem;
 }
 
 /* Closing serif line */
